@@ -1,0 +1,79 @@
+{
+  "employees": [
+    {
+      "id": "f8f1",
+      "firstname": "sh",
+      "middlename": "",
+      "lastname": "Sharma",
+      "maritalstatus": "Single",
+      "dob": "2026-02-28",
+      "email": "ritikasharma20032003@gmail.com",
+      "mobilenumber": "+918533049045",
+      "city": "Budaun",
+      "street": "188 Jawaharpuri , Budaun",
+      "state": "India",
+      "country": "India",
+      "zipcode": "243601"
+    },
+    {
+      "id": "8d35",
+      "firstname": "shrruti",
+      "middlename": "",
+      "lastname": "Sharma",
+      "maritalstatus": "Single",
+      "dob": "2026-02-28",
+      "email": "ritikasharma20032003@gmail.com",
+      "mobilenumber": "+918533049045",
+      "city": "Budaun",
+      "street": "188 Jawaharpuri , Budaun",
+      "state": "India",
+      "country": "India",
+      "zipcode": "243601"
+    },
+    {
+      "id": "8a3f",
+      "firstname": "Ritika",
+      "middlename": "",
+      "lastname": "Sharma",
+      "maritalstatus": "Single",
+      "dob": "2004-03-04",
+      "email": "ritikasharma20032003@gmail.com",
+      "mobilenumber": "+918533049045",
+      "city": "Budaun",
+      "street": "188 Jawaharpuri , Budaun",
+      "state": "India",
+      "country": "India",
+      "zipcode": "243601"
+    },
+    {
+      "id": "9064",
+      "firstname": "Ritika",
+      "middlename": "",
+      "lastname": "Sharma",
+      "maritalstatus": "Single",
+      "dob": "2003-04-02",
+      "email": "ritikasharma20032003@gmail.com",
+      "mobilenumber": "+918533049045",
+      "city": "Budaun",
+      "street": "188 Jawaharpuri , Budaun",
+      "state": "India",
+      "country": "India",
+      "zipcode": "243601"
+    },
+    {
+      "id": "6ab4",
+      "firstname": "Ritika",
+      "middlename": "",
+      "lastname": "",
+      "maritalstatus": "",
+      "dob": "",
+      "email": "ritikasharma20032003@gmail.com",
+      "mobilenumber": "+918533049045",
+      "city": "Budaun",
+      "street": "188 Jawaharpuri , Budaun",
+      "state": "India",
+      "country": "India",
+      "zipcode": "243601"
+    }
+  ]
+}

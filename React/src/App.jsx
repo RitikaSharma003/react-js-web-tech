@@ -23,6 +23,11 @@ import Controlled2 from "./Topics/10_Forms/Controlled2";
 import Uncontrolled from "./Topics/10_Forms/Uncontrolled";
 import Reducer from "./Topics/Reducer/Reducer";
 import Dashboard from "./Topics/Task1/Dashboard";
+import Router from "./Topics/Task1/Router";
+import MemoExample from "./Topics/Memo and Callback/MemoExample";
+import Product from "./Topics/CustomHook/Product";
+import Container from "./Topics/newReact/Container";
+import Counter from "./Topics/useEffect Stale case/Counter";
 
 function App() {
   const [toggle, setToggle] = useState(false);
@@ -69,7 +74,12 @@ function App() {
       {/* <Controlled2/> */}
       {/* <Uncontrolled/> */}
       {/* <Reducer/> */}
-      <Dashboard/>
+       {/* <Dashboard/>   */}
+
+       {/* <Router/>  */}
+       {/* <Product/> */}
+      <MemoExample/>
+      {/* <Container/> */}  <Counter/>
     </div>
   );
 }

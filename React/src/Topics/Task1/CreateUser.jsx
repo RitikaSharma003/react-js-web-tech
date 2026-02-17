@@ -1,11 +1,81 @@
 import React from 'react'
 
+import { useState } from 'react';
+import axios from "axios";
+// by default fetch method have get request so we have to change it in post
+import toast from "react-hot-toast";
+ 
+
+
 const CreateUser = () => {
+  const [ formData,setFormData]=useState({
+    firstname:"",
+    middlename:"",
+    lastname:"",
+    maritalstatus:"",
+    dob:"",
+    email:"",
+    mobilenumber:"",
+    city:"",
+    street:"",
+    state:"",
+    country:"",
+    zipcode:"",
+
+
+  });
+
+
+  const handleChange=(e)=>{
+let {name,value}=e.target ;
+setFormData({...formData,[name]:value});
+
+  }
+  const handleSubmit=async(e)=>{
+e.preventDefault();
+console.log(formData);
+// let res=await fetch("http://localhost:8001/employees",{
+// method:"POST",
+// body:JSON.stringify(formData)
+// })
+try{
+let res1 =await axios.post("http://localhost:8001/employees",formData);
+console.log(res1);
+setFormData({
+  firstname:"",
+    middlename:"",
+    lastname:"",
+    maritalstatus:"",
+    dob:"",
+    email:"",
+    mobilenumber:"",
+    city:"",
+    street:"",
+    state:"",
+    country:"",
+    zipcode:"",
+
+})
+
+toast.success("Employee created");
+
+}
+
+
+catch(error)
+{
+  console.log(error);
+toast.error("something went wrong ");
+
+}
+
+
+  }
   return (
     <>
   
-    <section classNameName="p-2">
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+    <section className="p-2">
+      <div className="border border-gray-200">
   <div className="bg-white rounded-xl shadow-lg w-full max-w-2xl p-6 border-t-8 border-blue-600">
     
     <div className="flex items-center gap-4 mb-6">
@@ -18,60 +88,60 @@ const CreateUser = () => {
       </div>
     </div>
 
-    <form className="space-y-4">
+    <form className="space-y-4" onSubmit={handleSubmit}>
       <div className="grid grid-cols-3 gap-3">
         <div className="col-span-3 sm:col-span-1">
           <label className="block text-xs font-semibold text-gray-700 mb-1">First Name</label>
-          <input type="text" className="w-full p-2 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none" placeholder="First Name"/>
+          <input type="text" className="w-full p-2 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none" placeholder="First Name" name="firstname" value={formData.firstname} onChange={handleChange}/>
         </div>
         <div className="col-span-3 sm:col-span-1">
           <label className="block text-xs font-semibold text-gray-700 mb-1">Middle Name</label>
-          <input type="text" className="w-full p-2 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Middle Name"/>
+          <input type="text" className="w-full p-2 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Middle Name"  name="middlename" value={formData.middlename} onChange={handleChange}/>
         </div>
         <div className="col-span-3 sm:col-span-1">
           <label className="block text-xs font-semibold text-gray-700 mb-1">Last Name</label>
-          <input type="text" className="w-full p-2 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Last Name"/>
+          <input type="text" className="w-full p-2 text-sm border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Last Name"  name="lastname" value={formData.lasttname} onChange={handleChange}/>
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label className="block text-xs font-semibold text-gray-700 mb-1">Marital Status</label>
-          <select className="w-full p-2 text-sm border border-gray-300 rounded bg-white">
+          <select className="w-full p-2 text-sm border border-gray-300 rounded bg-white"  name="maritalstatus" value={formData.maritalstatus} onChange={handleChange}>
             <option>Select status</option>
             <option>Single</option>
             <option>Married</option>
           </select>
         </div>
         <div>
-          <label className="block text-xs font-semibold text-gray-700 mb-1">Date of Birth</label>
-          <input type="date" className="w-full p-2 text-sm border border-gray-300 rounded"/>
+          <label className="block text-xs font-semibold text-gray-700 mb-1"   >Date of Birth</label>
+          <input type="date" className="w-full p-2 text-sm border border-gray-300 rounded" name="dob" value={formData.dob} onChange={handleChange}/>
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-xs font-semibold text-gray-700 mb-1">E-mail</label>
-          <input type="email" className="w-full p-2 text-sm border border-gray-300 rounded" placeholder="email@example.com"/>
+          <label className="block text-xs font-semibold text-gray-700 mb-1"  >E-mail</label>
+          <input type="email" className="w-full p-2 text-sm border border-gray-300 rounded" placeholder="email@example.com"  name="email" value={formData.email} onChange={handleChange}/>
         </div>
         <div>
-          <label className="block text-xs font-semibold text-gray-700 mb-1">Mobile Number <span className="text-red-500">*</span></label>
-          <input type="tel" className="w-full p-2 text-sm border border-gray-300 rounded" placeholder="+1 (555) 000-0000"/>
+          <label className="block text-xs font-semibold text-gray-700 mb-1"  >Mobile Number <span className="text-red-500">*</span></label>
+          <input type="tel" className="w-full p-2 text-sm border border-gray-300 rounded" placeholder="+1 (555) 000-0000"  name="mobilenumber" value={formData.mobilenumber} onChange={handleChange}/>
         </div>
       </div>
 
       <div className="space-y-3 pt-2 border-t border-gray-100">
-        <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider">Home Address</label>
-        <input type="text" className="w-full p-2 text-sm border border-gray-300 rounded" placeholder="Street Address"/>
+        <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider"      >Home Address</label>
+        <input type="text" className="w-full p-2 text-sm border border-gray-300 rounded" placeholder="Street Address"  name="street" value={formData.street} onChange={handleChange}/>
         
         <div className="grid grid-cols-2 gap-3">
-          <input type="text" className="w-full p-2 text-sm border border-gray-300 rounded" placeholder="City"/>
-          <input type="text" className="w-full p-2 text-sm border border-gray-300 rounded" placeholder="State / Province"/>
+          <input type="text" className="w-full p-2 text-sm border border-gray-300 rounded" placeholder="City" name="city" value={formData.city} onChange={handleChange}/>
+          <input type="text" className="w-full p-2 text-sm border border-gray-300 rounded" placeholder="State / Province" name="state" value={formData.state} onChange={handleChange}/>
         </div>
         
         <div className="grid grid-cols-2 gap-3">
-          <input type="text" className="w-full p-2 text-sm border border-gray-300 rounded" placeholder="Country"/>
-          <input type="text" className="w-full p-2 text-sm border border-gray-300 rounded" placeholder="ZIP Code"/>
+          <input type="text" className="w-full p-2 text-sm border border-gray-300 rounded" placeholder="Country" name="country" value={formData.country} onChange={handleChange}/>
+          <input type="text" className="w-full p-2 text-sm border border-gray-300 rounded" placeholder="ZIP Code" name="zipcode" value={formData.zipcode} onChange={handleChange}/>
         </div>
       </div>
 
